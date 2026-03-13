@@ -1,8 +1,9 @@
 
 # Color Palette
-based on [https://colorbrewer2.org/](https://colorbrewer2.org/)
+using color palettes from [https://colorbrewer2.org/](https://colorbrewer2.org/)
 
-## Water features: Use the 4 or 6-class Blues ([https://colorbrewer2.org/#type=sequential&scheme=PuBu&n=6](https://colorbrewer2.org/#type=sequential&scheme=PuBu&n=6)) for water features, remove the ones that conflict with the color of the water features of the base map:
+## Water features
+Use the 4 or 6-class Blues ([https://colorbrewer2.org/#type=sequential&scheme=PuBu&n=6](https://colorbrewer2.org/#type=sequential&scheme=PuBu&n=6)) for water features, remove the ones that conflict with the color of the water features of the base map:
 f1eef6
 d0d1e6 -> watersheds? 
 a6bddb -> 
@@ -25,6 +26,7 @@ b2abd2
 Use the 9-class Reds [https://colorbrewer2.org/#type=sequential&scheme=Reds&n=9](https://colorbrewer2.org/#type=sequential&scheme=Reds&n=9) as primary palette for facilities.
 As secondary, use the 9-class Purples [https://colorbrewer2.org/#type=sequential&scheme=Purples&n=9](https://colorbrewer2.org/#type=sequential&scheme=Purples&n=9) (only if no PFAS signatures are shown).
 
+## Additional References
 
 [https://www.epa.gov/geospatial/map-design-cartography-epa](https://www.epa.gov/geospatial/map-design-cartography-epa)
 
