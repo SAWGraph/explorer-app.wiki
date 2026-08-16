@@ -6,7 +6,7 @@ See PR [#24](https://github.com/SAWGraph/explorer-app/pull/24).
 
 ## Overview
 
-The Material dropdown is a multi-select rendered by `FlatSelect` in `SampleFilters.tsx`. Its options and counts are fetched live via SPARQL — not hardcoded. Each material type is grouped under one of four high-level buckets, with an `Other` catch-all:
+The Material dropdown is a multi-select rendered by `FlatSelect` in `SampleFilters.tsx`. Its options and counts are fetched live via SPARQL — not _**hardcoded**_. Each material type is grouped under one of four high-level buckets, with an `Other` catch-all:
 
 - **Water**
 - **Biota**
@@ -76,10 +76,14 @@ sosa:Sample
 
 `MaterialSample` itself is the catch-all root (matches all 151 types) and is intentionally not used as a bucket.
 
+<img width="251" height="294" alt="• cosoMaterialSample" src="https://github.com/user-attachments/assets/749327ad-a7ab-4260-bf2c-186632b8997f" />
+
 ## Decisions & known quirks
 
 ### Priority tiebreaker (Biota > Solid > Water > Air)
-The ontology classes are disjoint by design, but the *data* isn't perfectly clean — ~11 material types are sampled under more than one bucket (e.g. `SEDIMENT`, `SOIL`, `MILK`, `BEEF`, `MANURE`). `MIN(?bucketPrio)` resolves these deterministically. A single global order can't satisfy every case — e.g. BEEF and MANURE are both Biota-vs-Solid ties but arguably want opposite buckets — so one or two assignments are debatable rather than wrong.
+*Data* isn't perfectly clean — ~11 material types are sampled under more than one bucket (e.g. `SEDIMENT`, `SOIL`, `MILK`, `BEEF`, `MANURE`).
+
+ `MIN(?bucketPrio)` resolves these deterministically. A single global order can't satisfy every case — e.g. BEEF and MANURE are both Biota-vs-Solid ties but arguably want opposite buckets — so one or two assignments are debatable rather than wrong.
 
 ### The MANURE case (region-dependent)
 Bucketing follows whatever samples are in scope:
