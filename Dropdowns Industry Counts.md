@@ -11,7 +11,10 @@ Material count observations with their own queries, on their own pages.)
 
 Each option shows how many entities picking it would find. With a state or counties
 selected, the count is for that region. With none, it is nationwide. An option the region
-has none of shows no number and is dimmed in the tree dropdowns.
+has none of shows no number and is disabled: listed, greyed out, not selectable. A pick
+made before the region changed stays clickable so it can be unticked. While the counts are
+still loading, or when the count query fails, nothing is disabled. Select all skips the
+disabled options.
 
 A count previews the answer, so it has to find exactly what the run finds. It is the run's
 own count step (`buildEntityCountQuery`, the step that opens every run) with the filter left

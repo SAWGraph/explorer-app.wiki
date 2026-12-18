@@ -21,17 +21,23 @@ DTXSID step never fires. Counts are comma formatted.
 Being multi select, the list is headed by a Select all row carrying the number of options it
 would tick, like `Select all (79)`. Type a search term and that number narrows to the matches.
 
-The list is region aware. Pick a state or some counties in the Region selector and it
-narrows to substances actually observed there, with the counts moving to match. Maine, for
-example, returns 79 substances. Changing the region triggers a refetch, and each region gets
-its own cache entry.
+The list is region aware. Pick a state or some counties in the Region selector and the
+substances actually observed there come first, with the counts moving to match. Every other
+substance in the graph follows, disabled and without a number, so the menu shows what the
+region does not cover instead of hiding it. Androscoggin County, Maine has 76 observed
+substances and 93 disabled ones after them (2026-12-17). The disabled tail comes from the
+nationwide list, fetched alongside the region's (0.2s); if that query fails the tail is left
+off and only the observed substances show. A substance you already picked stays clickable
+even when it is not observed, so it can be unticked. Changing the region triggers a refetch,
+and each region gets its own cache entry.
 
-When the query returns nothing, two things can happen:
+When the region query returns nothing, two things can happen:
 
 * **No region selected.** You get seven hardcoded PFAS substances and no counts, so the
   dropdown is never empty on a cold start.
-* **A region is selected.** You get an empty list, on purpose. "No PFAS data for this county"
-  is real information, and quietly showing national defaults there would be misleading.
+* **A region is selected.** Every substance is listed, all disabled. "No PFAS data for this
+  county" is real information, and showing the substances as pickable there would be
+  misleading.
 
 ## The SPARQL query
 

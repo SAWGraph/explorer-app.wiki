@@ -28,6 +28,10 @@ query per type and region. No fallback.
 **[County](Dropdowns%20County)**
 Narrows to counties inside the selected state. Endpoint `spatialkg`. No fallback, on purpose.
 
+**[Town](Dropdowns%20Town)**
+Narrows to towns (county subdivisions) inside the picked counties, for the types that link to
+their town. Endpoint `spatialkg`. No fallback.
+
 All five follow the same shape. A hook in
 [`useDiscoveryQueries.ts`](https://github.com/SAWGraph/explorer-app/blob/main/src/hooks/useDiscoveryQueries.ts)
 calls a query builder in

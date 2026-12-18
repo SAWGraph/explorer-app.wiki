@@ -107,5 +107,6 @@ takes everything after the last dot in the URI, so a URI shaped differently than
 ## See also
 
 * [Dropdowns](Dropdowns), the index of all filter controls
+* [Town](Dropdowns%20Town), one level down
 * [Dropdowns Substance](Dropdowns%20Substance) and [Dropdowns Material](Dropdowns%20Material),
   both of which consume the selected county codes

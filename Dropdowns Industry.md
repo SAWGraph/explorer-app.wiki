@@ -23,6 +23,56 @@ Each node also shows how many facilities of that kind exist in the selected regi
 nationwide with none. Those numbers come from a separate query, documented in
 [Option counts](Dropdowns%20Industry%20Counts).
 
+### Suspected PFAS-use lists
+
+The first branch of the tree is not NAICS: **Suspected PFAS-use industries (any of 6
+lists)**, with one entry per list. Each list is the NAICS codes that one agency or study
+names as a potential PFAS user. Ticking the branch picks every list; ticking an entry picks
+that list alone. Hover an entry for the list's full name in the graph.
+
+| Entry | Source | Codes |
+| --- | --- | --- |
+| ECOS (state environmental agencies) | Environmental Council of the States | 45 |
+| Salvatore et al. (study) | Salvatore et al. (2022) | 39 |
+| EPA OECA (enforcement) | EPA Office of Enforcement and Compliance Assurance | 36 |
+| EPA OLEM (land and emergency) | EPA Office of Land and Emergency Management | 31 |
+| Minnesota PCA | Minnesota Pollution Control Agency | 29 |
+| EPA OAR (air) | EPA Office of Air and Radiation | 29 |
+
+A list and a NAICS code together widen the result: ECOS plus Solid Waste Landfill finds
+facilities in any ECOS industry, and landfills. Two lists find facilities on either.
+
+The question does not copy a list's codes. It stores the list (`pfasLists`, by IRI) and its
+query reads the membership from the graph:
+
+```sparql
+VALUES ?_pfasListA { <http://w3id.org/fio/v1/pfas#ECOS-PFAS-IndustryCollection> }
+?_pfasListA fio:hasMember ?selectedIndustryA .
+FILTER(?industryCodeA = ?selectedIndustryA || EXISTS { ?industryCodeA fio:subcodeOf ?selectedIndustryA })
+```
+
+So a list FIO updates is followed without a code change. Against the same 91 codes inlined
+as `VALUES`, the rows are the same and the query is a little slower: about 0.7s on the
+facility side of a near question in seven Maine counties (1.9s against 1.2s, three runs
+each), 0 to 4s on statewide discovery (Ohio, Minnesota, Illinois, cold, 2026-12-17).
+
+The entries' numbers come from their own query (`buildPfasListCountQuery`), the same match
+grouped by list. Measured 2026-12-17, first run then second: Penobscot and Knox 1.7s then
+1.1s, Maine 2.7s then 0.7s, Illinois 11.1s then 0.7s, nationwide 40.0s then 0.5s. The group
+shows no number: the lists overlap, so their sum would count a facility once per list.
+
+Whatever the question, a facility's popup names the lists its industries are on
+("Suspected PFAS-use: 4 of 6 lists (ECOS, Salvatore, OECA, MN)"), its tooltip says how many,
+and its square carries a dark corner badge. The membership for those loads once a session
+from `fiokg` (`buildDiscoverPfasUseListsQuery`, 210 rows), with a snapshot from 2026-12-16 as
+the fallback (`FALLBACK_PFAS_USE_MEMBERSHIP` in `engine/constants/pfasUseLists.ts`).
+
+Two oddities in the source data, both handled: the OECA list has a member `NAICS-nan` (a
+blank cell in its source sheet, dropped), and ECOS names Airport Operations at two levels,
+`48811` and `488119` (a parent code covers its children, so either matches).
+
+The lists are built in `SAWGraph/fio`, under `datasets/federal/pfas-industries/`.
+
 ### Nothing ticked is not the same as everything ticked
 
 With nothing ticked, a facility query finds every facility, whether or not it has a NAICS
@@ -53,8 +103,10 @@ at the first hit. Anything that never finds a parent becomes a root.
 `buildTree` has a second mode, used by the Material dropdown: an item may name its `parent`
 outright, and an explicit parent wins over prefix trimming. When any item does that, the
 caller's ordering is kept as given rather than sorted by code length — material types arrive
-sorted by observation count and sorting them by URI would throw that away. Industry supplies
-no explicit parents, so it takes the trimming path and the sort exactly as described above.
+sorted by observation count and sorting them by URI would throw that away. Industry's only
+explicit parents are the PFAS-use list entries (under their group), which switches the tree to
+that mode, so `FacilityFilters.tsx` sorts the NAICS codes shortest first itself before handing
+them over. The NAICS codes still find their parents by trimming, as described above.
 
 This is why the tree structure depends entirely on which codes happen to be present. If an
 intermediate code is missing from the data, its children attach to whatever ancestor does
@@ -154,6 +206,13 @@ what the query actually returned before assuming the tree builder is broken.
 
 **No counts next to anything.** The counts query failed or has not come back. See
 [Option counts](Dropdowns%20Industry%20Counts).
+
+**No counts next to the PFAS-use lists only.** Their count query is separate and slower on a
+first nationwide run (40s, measured 2026-12-17). The entries still work without numbers.
+
+**A facility has no PFAS-use badge but its industry looks like it should.** The badge and
+popup match the facility's codes against the lists' codes, parents included. Check the code
+against the list in `fiokg`; a list may name a sibling code rather than this one.
 
 **Selecting a parent does not match the facilities you expected.** Selections are expanded to
 descendant codes, so a parent only covers children that exist in this list. If the facility

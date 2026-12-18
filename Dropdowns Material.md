@@ -32,8 +32,9 @@ individual fish species, all under Biota.
 | **Total** | **171** | **54** | **25** |
 
 The list is region aware in the same way Substance is. Pick Cumberland County in Maine and
-it narrows from 171 entries to 25. Air disappears entirely below the national level: there
-are no air samples in Maine.
+25 of the 171 entries stay selectable; the rest stay listed under their group, disabled and
+without a number. Air is disabled entirely below the national level: there are no air
+samples in Maine. Ticking a whole group picks only its selectable entries.
 
 ## Where the five groups come from
 
@@ -226,12 +227,11 @@ spread across Water, Biota, Solid Material, Air and Other.
 observations, summed from its children. What comes back from a run is sample points or
 samples. They are different units and will not line up.
 
-**A material disappeared from the list but results are still filtered by it.** Chips are
-derived from the current option list, so a selection that falls out of that list after a
-region change stops being displayed while remaining in the query. Pick a Maine-only species,
-switch to Illinois, and the control reads "Any material type..." while quietly returning
-nothing. Clear the control and reselect. This predates the tree and applies to the Substance
-dropdown too.
+**A material is ticked but disabled-looking entries surround it.** A pick that has no
+samples in the new region stays listed and stays clickable, so a Maine-only species picked
+before switching to Illinois still shows as a chip and can be unticked. It returns nothing
+there. The same holds for the Substance dropdown. (Before 2026-12-17 such a pick vanished
+from the list while still filtering the query.)
 
 **Samples you can see on the map vanish as soon as you pick any material.** Fourteen samples,
 carrying 177 observations, have no `coso:sampleOfMaterialType` at all. The filter matches on
